@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://bs3m7v01wdrau"]
+
+[ext_resource type="Shader" uid="uid://2i68c8n4qjtu" path="res://shaders/ground.gdshader" id="1_vvwp8"]
+[ext_resource type="Texture2D" uid="uid://b2yw7vfklv8oc" path="res://heightmap.tres" id="2_pdue5"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_vvwp8")
+shader_parameter/heightmap = ExtResource("2_pdue5")

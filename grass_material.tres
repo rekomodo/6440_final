@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://dys60vjigwkp7"]
+
+[ext_resource type="Shader" uid="uid://0ifb30if1jdr" path="res://shaders/grass_blade.gdshader" id="1_nf6bo"]
+[ext_resource type="Texture2D" uid="uid://ub5jk7q4ic6i" path="res://clump_noise.tres" id="2_lyvhj"]
+[ext_resource type="Texture2D" uid="uid://b2yw7vfklv8oc" path="res://heightmap.tres" id="3_e8hba"]
+[ext_resource type="Texture2D" uid="uid://bwdxk1nrcm7xy" path="res://wind_noise.tres" id="4_dkep1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_nf6bo")
+shader_parameter/normal_curve_factor = 0.302000014345
+shader_parameter/density = 0.4
+shader_parameter/base_color = Color(0, 0.4, 0.2, 1)
+shader_parameter/tip_color = Color(0.5, 0.5, 0.1, 1)
+shader_parameter/wind_speed = 1.2190000579025
+shader_parameter/wind_noise = ExtResource("4_dkep1")
+shader_parameter/clump_noise = ExtResource("2_lyvhj")
+shader_parameter/heightmap = ExtResource("3_e8hba")
+shader_parameter/heightmap_scale = 10.0

@@ -1,0 +1,36 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="6440 final project"
+run/main_scene="uid://7ljruxw6siep"
+config/features=PackedStringArray("4.5", "Forward Plus")
+run/max_fps=1000
+
+[autoload]
+
+DebugMenu="*res://addons/debug_menu/debug_menu.tscn"
+
+[display]
+
+window/vsync/vsync_mode=0
+
+[editor]
+
+movie_writer/fps=300
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/debug_menu/plugin.cfg")
+
+[rendering]
+
+anti_aliasing/quality/smaa_edge_detection_threshold=0.01

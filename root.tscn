@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://7ljruxw6siep"]
+
+[ext_resource type="Script" uid="uid://px8b7w88qord" path="res://root.gd" id="1_28aoi"]
+[ext_resource type="Material" uid="uid://bs3m7v01wdrau" path="res://ground.tres" id="2_pyidc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pyidc"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_vvh5c"]
+sky_material = SubResource("ProceduralSkyMaterial_pyidc")
+
+[sub_resource type="Environment" id="Environment_28aoi"]
+background_mode = 2
+sky = SubResource("Sky_vvh5c")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vho56"]
+lightmap_size_hint = Vector2i(1282, 1282)
+material = ExtResource("2_pyidc")
+add_uv2 = true
+size = Vector2(256, 256)
+subdivide_width = 1024
+subdivide_depth = 1024
+
+[node name="root" type="Node3D"]
+script = ExtResource("1_28aoi")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_28aoi")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.9658762, -0.0620051, 0.25147298, 2.8355881e-08, 0.97092164, 0.23939776, -0.2590044, -0.23122858, 0.93779004, 5.860916, 2.4274676, 2.753717)
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.0085499585, -0.9288397, 0.37038094, -0.9100201, 0.16075283, 0.38212848, -0.41447523, -0.3337882, -0.84663916, -0.013219833, 3.4466743, 0.032701492)
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_vho56")
+skeleton = NodePath("")
